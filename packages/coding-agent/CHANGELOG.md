@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Fixed production `npm audit` failures by updating `cross-spawn` to 7.1.2, `minimatch` to 11.0.8, and `semver` to 7.8.6
+- Fixed credential and model-store reloads missing same-size file updates when the filesystem timestamp does not change
+
 ## [1.2.0] - 2026-10-12
 
 ### New Features
