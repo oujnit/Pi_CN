@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
 	canonicalizePath,
 	getCwdRelativePath,
+	getFileRevision,
 	isLocalPath,
 	normalizePath,
 	normalizeWindowsShellPath,
@@ -25,6 +26,25 @@ function createTempDir(): string {
 	tempDir = mkdtempSync(join(tmpdir(), "pi-paths-"));
 	return tempDir;
 }
+
+describe("getFileRevision", () => {
+	it("changes when same-size content is rewritten", () => {
+		const dir = createTempDir();
+		const file = join(dir, "auth.json");
+		writeFileSync(file, '{"key":"old"}');
+		const first = getFileRevision(file);
+		writeFileSync(file, '{"key":"new"}');
+		const second = getFileRevision(file);
+		expect(first).toBeDefined();
+		expect(second).toBeDefined();
+		expect(second).not.toBe(first);
+	});
+
+	it("returns undefined when the file does not exist", () => {
+		const dir = createTempDir();
+		expect(getFileRevision(join(dir, "missing.json"))).toBeUndefined();
+	});
+});
 
 describe("canonicalizePath", () => {
 	it("returns the real path for a regular file", () => {

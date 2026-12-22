@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Fixed production `npm audit` failures by overriding transitive `ws` to 8.23.4
+
 ## [1.2.0] - 2026-10-12
 
 ### Added

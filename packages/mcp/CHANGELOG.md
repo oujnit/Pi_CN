@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Fixed production `npm audit` failures by updating `cross-spawn` to 7.1.2
+
 ## [1.2.0] - 2026-10-12
 
 ### Breaking Changes
